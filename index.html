@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Protocol | Service Architect Portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        /* 1. Global System Setup */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background-color: #06080F; color: #E2E8F0; font-family: 'Pretendard', sans-serif; line-height: 1.6; overflow-x: hidden; }
+        code { font-family: 'JetBrains Mono', monospace; color: #00FF87; }
+        
+        /* Layout Modules */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 10rem 0; border-bottom: 1px solid #161B26; }
+        .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: start; }
+        
+        /* Text Identity */
+        .tag { display: inline-block; padding: 0.4rem 0.8rem; background: #161B26; border: 1px solid #2D3748; border-radius: 4px; color: #00E5FF; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 1.5rem; text-transform: uppercase; }
+        .hero-title { font-size: 4rem; font-weight: 850; letter-spacing: -0.05em; line-height: 1.1; margin-bottom: 2.5rem; color: #FFF; }
+        .hero-title span { background: linear-gradient(135deg, #00FF87 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .accent-text { color: #00FF87; font-weight: 700; }
+        
+        /* Architect Profile Module */
+        .bio-card { background: #0D111C; border: 1px solid #1A202C; border-radius: 20px; padding: 3rem; position: relative; overflow: hidden; }
+        .bio-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #00FF87; }
+        
+        /* 🎨 고도화된 브랜드별 툴체인 배지 시스템 */
+        .tool-matrix { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .tool-badge { padding: 0.5rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; border: 1px solid transparent; transition: all 0.25s ease; }
+        
+        .tool-figma { background: rgba(242, 78, 30, 0.1); border-color: rgba(242, 78, 30, 0.3); color: #F24E1E; }
+        .tool-figma:hover { background: #F24E1E; color: #FFF; box-shadow: 0 0 12px rgba(242, 78, 30, 0.4); }
+        
+        .tool-claude { background: rgba(217, 119, 6, 0.1); border-color: rgba(217, 119, 6, 0.3); color: #D97706; } /* 오리지널 앤트로픽 안티크 오렌지 메타포 */
+        .tool-claude:hover { background: #D97706; color: #FFF; box-shadow: 0 0 12px rgba(217, 119, 6, 0.4); }
+        
+        .tool-cursor { background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.3); color: #00E5FF; }
+        .tool-cursor:hover { background: #00E5FF; color: #06080F; box-shadow: 0 0 12px rgba(0, 229, 255, 0.4); }
+        
+        .tool-github { background: rgba(240, 246, 252, 0.05); border-color: rgba(240, 246, 252, 0.2); color: #C9D1D9; }
+        .tool-github:hover { background: #21262D; color: #FFF; border-color: #8B949E; }
+        
+        .tool-midjourney { background: rgba(154, 106, 255, 0.1); border-color: rgba(154, 106, 255, 0.3); color: #9A6AFF; }
+        .tool-midjourney:hover { background: #9A6AFF; color: #FFF; box-shadow: 0 0 12px rgba(154, 106, 255, 0.4); }
+        
+        .tool-replit { background: rgba(242, 107, 0, 0.1); border-color: rgba(242, 107, 0, 0.3); color: #F26B00; }
+        .tool-replit:hover { background: #F26B00; color: #FFF; box-shadow: 0 0 12px rgba(242, 107, 0, 0.4); }
+
+        /* Mockup Image Window Frame */
+        .mockup-window { background: #161B26; border: 1px solid #2D3748; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.6); margin-bottom: 6rem; }
+        .mockup-header { background: #1E2533; padding: 1rem 1.5rem; display: flex; align-items: center; border-bottom: 1px solid #2D3748; }
+        .mockup-dot { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; margin-right: 8px; }
+        .mockup-dot:nth-child(2) { background: #FEB024; }
+        .mockup-dot:nth-child(3) { background: #28C840; }
+        .mockup-image-container { width: 100%; line-height: 0; background: #06080F; }
+        .mockup-image { width: 100%; height: auto; display: block; border: 0; }
+        .mockup-caption { padding: 2rem; background: #0D111C; border-top: 1px solid #1A202C; }
+
+        /* 🗺️ 이원화 네비게이션 시스템 */
+        .gnb { position: fixed; top: 0; width: 100%; background: rgba(6, 8, 15, 0.85); backdrop-filter: blur(15px); z-index: 1000; border-bottom: 1px solid #161B26; }
+        .gnb-wrapper { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .nav-btn-group { display: flex; gap: 0.8rem; }
+        
+        .btn-nav-bio { background: transparent; border: 1px solid #2D3748; color: #A0AEC0; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; text-decoration: none; transition: 0.2s; }
+        .btn-nav-bio:hover { border-color: #00FF87; color: #00FF87; background: rgba(0, 255, 135, 0.02); }
+        
+        .btn-nav-product { background: linear-gradient(135deg, #00FF87 0%, #00E5FF 100%); border: none; color: #06080F; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; transition: 0.2s; }
+        .btn-nav-product:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 255, 135, 0.2); }
+    </style>
+</head>
+<body>
+
+    <!-- 🗺️ 이원화 탐색 링크 시스템 상단 배치 -->
+    <nav class="gnb">
+        <div class="container gnb-wrapper">
+            <div style="font-weight: 900; font-size: 1.4rem; letter-spacing: -0.05em;">NEXUS <span style="color:#00FF87;">PROTOCOL</span></div>
+            <div class="nav-btn-group">
+                <a href="#architect-bio" class="btn-nav-bio">👤 01. Builder Bio</a>
+                <a href="#product-spec" class="btn-nav-product">🎨 02. Product Specs</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 👤 SECTION 1: ARCHITECT PHILOSOPHY & ABOUT (전반 내용) -->
+    <section id="architect-bio" style="padding-top: 15rem;">
+        <div class="container grid-2">
+            <div>
+                <span class="tag">Service Architecture Philosophy</span>
+                <h1 class="hero-title">데이터는 거짓말을 하지 않으며,<br><span>코드는 신뢰의 주권</span>이 됩니다.</h1>
+                <p style="font-size: 1.25rem; color: #A0AEC0; margin-bottom: 2rem; font-weight: 400; max-width: 600px;">
+                    마케팅 공학(Marketing Engineering) 전공을 통해 획득한 <span class="accent-text">데이터 리터러시</span>를 기반으로, 비즈니스의 페인 포인트를 기술적 프로토콜로 치환하는 서비스 아키텍트 [이름]입니다.
+                </p>
+                <p style="color: #718096; line-height: 1.8;">
+                    단순히 아름다운 화면을 만드는 디자인을 넘어, 서비스의 지속 가능성과 유저의 데이터 주권을 확보하는 구조 설계에 집중합니다. 
+                    AI 도구(Claude, Cursor)와 소통하며 로직을 직조하고, 분산 저장소와 블록체인 프로토콜을 통해 중앙 관리자의 횡포가 불가능한 '신뢰 시스템'을 구축하는 것이 저의 설계 철학입니다.
+                </p>
+            </div>
+
+            <div class="bio-card">
+                <div style="margin-bottom: 2.5rem;">
+                    <h4 style="color: #FFF; font-size: 1.1rem; margin-bottom: 1rem;">Core Discipline</h4>
+                    <p style="font-size: 0.9rem; color: #718096; font-family: monospace;">- Marketing Engineering Major</p>
+                    <p style="font-size: 0.9rem; color: #718096; font-family: monospace;">- Technical Product Management</p>
+                    <p style="font-size: 0.9rem; color: #718096; font-family: monospace;">- Tokenomics & Protocol Design</p>
+                </div>
+                <div>
+                    <h4 style="color: #FFF; font-size: 1rem; margin-bottom: 1.2rem;">Tool-chain Mastery</h4>
+                    <!-- 🎨 각 서비스 고유의 무드를 살린 컬러 배치 구조 -->
+                    <div class="tool-matrix">
+                        <span class="tool-badge tool-figma">Figma</span>
+                        <span class="tool-badge tool-claude">Claude 3.5</span>
+                        <span class="tool-badge tool-cursor">Cursor AI</span>
+                        <span class="tool-badge tool-github">GitHub</span>
+                        <span class="tool-badge tool-midjourney">Midjourney</span>
+                        <span class="tool-badge tool-replit">Replit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎨 SECTION 2: PRODUCT INTERFACE SPEC (후반 내용) -->
+    <section id="product-spec" style="background: #090B13;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 8rem;">
+                <span class="tag">The Implementation</span>
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: #FFF;">Nexus Protocol Interface Spec</h2>
+                <p style="color: #718096; margin-top: 1rem;">Figma로 설계하고 AI 빌더 협업으로 구체화한 Nexus의 3대 핵심 UI 엔진입니다.</p>
+            </div>
+
+            <!-- 📸 IMAGE SLOT 1 -->
+            <div class="mockup-window">
+                <div class="mockup-header">
+                    <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+                    <code style="margin-left: 1.5rem; font-size: 0.8rem; color: #718096;">view: dashboard_main.png</code>
+                </div>
+                <div class="mockup-image-container">
+                    <img src="images/nexus_dashboard_v1.png" alt="Nexus Protocol Main Dashboard" class="mockup-image" onerror="this.src='https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=1200';">
+                </div>
+                <div class="mockup-caption">
+                    <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 0.5rem;">01. On-Chain Multi-Quest Board</h3>
+                    <p style="color: #718096; font-size: 0.95rem;">스마트 계약 기반 보상금 에스크로 검증이 완료된 과제들만 노출되는 대시보드. <span class="accent-text">Marketing Engineering</span> 관점의 데이터 시각화를 통해 퀘스트의 난이도와 보상 가치를 직관적으로 노출합니다.</p>
+                </div>
+            </div>
+
+            <!-- 📸 IMAGE SLOT 2 -->
+            <div class="mockup-window">
+                <div class="mockup-header">
+                    <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+                    <code style="margin-left: 1.5rem; font-size: 0.8rem; color: #718096;">view: quest_contract_matrix.png</code>
+                </div>
+                <div class="mockup-image-container">
+                    <img src="images/nexus_quest_detail_v1.png" alt="Quest Detail & Smart Contract Info" class="mockup-image" onerror="this.src='https://images.unsplash.com/photo-1642104704074-907c0698cbd9?auto=format&fit=crop&q=80&w=1200';">
+                </div>
+                <div class="mockup-caption">
+                    <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 0.5rem;">02. Hybrid Proof-of-Work Matrix</h3>
+                    <p style="color: #718096; font-size: 0.95rem;">좌측의 Web2형 과제 요구사항과 우측의 Web3형 스마트 계약 정보(가스비, 예치 자산)를 이원화 배치. 유저가 지갑으로 서명하는 순간 <span class="accent-text">에스크로 로직</span>이 즉시 가동되는 인터페이스를 설계했습니다.</p>
+                </div>
+            </div>
+
+            <!-- 📸 IMAGE SLOT 3 -->
+            <div class="mockup-window">
+                <div class="mockup-header">
+                    <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+                    <code style="margin-left: 1.5rem; font-size: 0.8rem; color: #718096;">view: identity_sbt_inventory.png</code>
+                </div>
+                <div class="mockup-image-container">
+                    <img src="images/nexus_identity_sbt_v1.png" alt="Web3 Identity and SBT Inventory" class="mockup-image" onerror="this.src='https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?auto=format&fit=crop&q=80&w=1200';">
+                </div>
+                <div class="mockup-caption">
+                    <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 0.5rem;">03. Soulbound Profile (SBT Inventory)</h3>
+                    <p style="color: #718096; font-size: 0.95rem;">스타트업과의 협업 결과로 발행된 평판(SBT)들이 레고 블록 형태로 쌓이는 인벤토리. 중앙 서버 삭제가 불가능한 <span class="accent-text">분산 가용성(Data Availability)</span>을 시각화하여 유저의 커리어 자산에 대한 완전 소유권을 실현했습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏛️ CLOSING SECTION -->
+    <section>
+        <div class="container" style="max-width: 800px; text-align: center;">
+            <span class="tag">The Architect's Protocol</span>
+            <h2 style="font-size: 2.2rem; font-weight: 800; color: #FFF; margin-bottom: 2rem;">"The Code is the Law, but the UX is the Life."</h2>
+            <p style="color: #A0AEC0; font-size: 1.1rem; line-height: 1.8;">
+                저는 기획의 화려함에 매몰되지 않습니다. <span class="accent-text">Cursor AI</span>와 <span class="accent-text">Claude Code</span>를 활용해 실제 구동 가능한 로직을 검증하고, <span class="accent-text">GitHub</span>를 통해 버전화된 협업의 가치를 이해합니다. 
+                중앙 관리자가 시스템에서 나를 삭제할 수는 있어도, 이더리움 표준 프로토콜로 각인된 평판 원장은 단 1바이트도 훼손할 수 없는 **'무너질 수 없는 커리어 생태계'**를 구축합니다.
+            </p>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 0; text-align: center; border-top: 1px solid #161B26;">
+        <p style="color: #4A5568; font-size: 0.8rem; letter-spacing: 0.1em;">© 2026 NEXUS PROTOCOL ARCHITECT PORTFOLIO. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>
