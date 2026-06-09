@@ -3,195 +3,391 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus Protocol | Service Architect Portfolio</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <title>디지털마케팅공학 전공 학생 | 포트폴리오</title>
+    
+    <!-- [1] 검색엔진 최적화 (SEO) 메타태그 -->
+    <meta name="description" content="인하공업전문대학 디지털마케팅공학과에서 데이터 분석과 UI/UX, AI 기술을 융합하여 실무 중심의 역량을 키워가는 학생의 포트폴리오입니다.">
+    <meta name="keywords" content="디지털마케팅공학, 인하공전, UI/UX 디자인, 데이터 분석, 퍼포먼스 마케팅, 학생 포트폴리오">
+    <meta name="author" content="학생">
+
+    <!-- [2] 오픈 그래프 (OG) 태그: 소셜 공유 최적화 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="디지털마케팅공학 전공 학생의 포트폴리오">
+    <meta property="og:description" content="이론을 넘어 실무 프로토타입으로 증명합니다. 넥서스 프로젝트 및 학업 성과 확인하기.">
+    <meta property="og:image" content="https://yourdomain.com/images/og-thumbnail.jpg">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:site_name" content="인하공전 디지털마케팅공학 학생">
+
+    <!-- [3] 스키마 마크업 (Schema Markup): 테크니컬 SEO 역량 증명 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "학생",
+      "jobTitle": "Student in Digital Marketing Engineering",
+      "url": "https://yourdomain.com",
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "인하공업전문대학 디지털마케팅공학과"
+      },
+      "knowsAbout": [
+        "Digital Marketing",
+        "UI/UX Design (Figma)",
+        "No-Code Development (FlutterFlow)",
+        "Data Analysis (RFM, CVC)"
+      ]
+    }
+    </script>
+
+    <!-- 구글 폰트 & 웹폰트 CDN -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- 스타일시트 (Minimal Neon Theme) -->
     <style>
-        /* 1. Global System Setup */
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { background-color: #06080F; color: #E2E8F0; font-family: 'Pretendard', sans-serif; line-height: 1.6; overflow-x: hidden; }
-        code { font-family: 'JetBrains Mono', monospace; color: #00FF87; }
-        
-        /* Layout Modules */
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-        section { padding: 10rem 0; border-bottom: 1px solid #161B26; }
-        .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: start; }
-        
-        /* Text Identity */
-        .tag { display: inline-block; padding: 0.4rem 0.8rem; background: #161B26; border: 1px solid #2D3748; border-radius: 4px; color: #00E5FF; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 1.5rem; text-transform: uppercase; }
-        .hero-title { font-size: 4rem; font-weight: 850; letter-spacing: -0.05em; line-height: 1.1; margin-bottom: 2.5rem; color: #FFF; }
-        .hero-title span { background: linear-gradient(135deg, #00FF87 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .accent-text { color: #00FF87; font-weight: 700; }
-        
-        /* Architect Profile Module */
-        .bio-card { background: #0D111C; border: 1px solid #1A202C; border-radius: 20px; padding: 3rem; position: relative; overflow: hidden; }
-        .bio-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #00FF87; }
-        
-        /* 🎨 고도화된 브랜드별 툴체인 배지 시스템 */
-        .tool-matrix { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-        .tool-badge { padding: 0.5rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; border: 1px solid transparent; transition: all 0.25s ease; }
-        
-        .tool-figma { background: rgba(242, 78, 30, 0.1); border-color: rgba(242, 78, 30, 0.3); color: #F24E1E; }
-        .tool-figma:hover { background: #F24E1E; color: #FFF; box-shadow: 0 0 12px rgba(242, 78, 30, 0.4); }
-        
-        .tool-claude { background: rgba(217, 119, 6, 0.1); border-color: rgba(217, 119, 6, 0.3); color: #D97706; } /* 오리지널 앤트로픽 안티크 오렌지 메타포 */
-        .tool-claude:hover { background: #D97706; color: #FFF; box-shadow: 0 0 12px rgba(217, 119, 6, 0.4); }
-        
-        .tool-cursor { background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.3); color: #00E5FF; }
-        .tool-cursor:hover { background: #00E5FF; color: #06080F; box-shadow: 0 0 12px rgba(0, 229, 255, 0.4); }
-        
-        .tool-github { background: rgba(240, 246, 252, 0.05); border-color: rgba(240, 246, 252, 0.2); color: #C9D1D9; }
-        .tool-github:hover { background: #21262D; color: #FFF; border-color: #8B949E; }
-        
-        .tool-midjourney { background: rgba(154, 106, 255, 0.1); border-color: rgba(154, 106, 255, 0.3); color: #9A6AFF; }
-        .tool-midjourney:hover { background: #9A6AFF; color: #FFF; box-shadow: 0 0 12px rgba(154, 106, 255, 0.4); }
-        
-        .tool-replit { background: rgba(242, 107, 0, 0.1); border-color: rgba(242, 107, 0, 0.3); color: #F26B00; }
-        .tool-replit:hover { background: #F26B00; color: #FFF; box-shadow: 0 0 12px rgba(242, 107, 0, 0.4); }
+        :root {
+            --bg-deep-navy: #0B0F19;
+            --bg-card: #161D30;
+            --neon-green: #00FFA3;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --border-glow: rgba(0, 255, 163, 0.15);
+        }
 
-        /* Mockup Image Window Frame */
-        .mockup-window { background: #161B26; border: 1px solid #2D3748; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.6); margin-bottom: 6rem; }
-        .mockup-header { background: #1E2533; padding: 1rem 1.5rem; display: flex; align-items: center; border-bottom: 1px solid #2D3748; }
-        .mockup-dot { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; margin-right: 8px; }
-        .mockup-dot:nth-child(2) { background: #FEB024; }
-        .mockup-dot:nth-child(3) { background: #28C840; }
-        .mockup-image-container { width: 100%; line-height: 0; background: #06080F; }
-        .mockup-image { width: 100%; height: auto; display: block; border: 0; }
-        .mockup-caption { padding: 2rem; background: #0D111C; border-top: 1px solid #1A202C; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+        }
 
-        /* 🗺️ 이원화 네비게이션 시스템 */
-        .gnb { position: fixed; top: 0; width: 100%; background: rgba(6, 8, 15, 0.85); backdrop-filter: blur(15px); z-index: 1000; border-bottom: 1px solid #161B26; }
-        .gnb-wrapper { display: flex; justify-content: space-between; align-items: center; height: 80px; }
-        .nav-btn-group { display: flex; gap: 0.8rem; }
-        
-        .btn-nav-bio { background: transparent; border: 1px solid #2D3748; color: #A0AEC0; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; text-decoration: none; transition: 0.2s; }
-        .btn-nav-bio:hover { border-color: #00FF87; color: #00FF87; background: rgba(0, 255, 135, 0.02); }
-        
-        .btn-nav-product { background: linear-gradient(135deg, #00FF87 0%, #00E5FF 100%); border: none; color: #06080F; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; transition: 0.2s; }
-        .btn-nav-product:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 255, 135, 0.2); }
+        body {
+            background-color: var(--bg-deep-navy);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        /* 네비게이션 스타일 (학생 기본 구조) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--neon-green);
+            font-size: 1.2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        /* 인트로 섹션 */
+        header {
+            margin-bottom: 60px;
+        }
+
+        .badge {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            background: rgba(0, 255, 163, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+        }
+
+        h1 span {
+            color: var(--neon-green);
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* 공통 섹션 타이틀 */
+        section {
+            margin-bottom: 70px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--neon-green);
+            padding-left: 12px;
+        }
+
+        /* 학업 및 교육 사항 */
+        .edu-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .edu-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        /* 프로젝트 카드 */
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .project-period {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* 학급 과제/프로젝트 상세 분할 */
+        .project-details {
+            list-style: none;
+        }
+
+        .project-details li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .project-details li::before {
+            content: '•';
+            color: var(--neon-green);
+            position: absolute;
+            left: 0;
+        }
+
+        /* 프레임워크 분석 기법  */
+        .grid-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .grid-card h3 {
+            font-size: 1.1rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .grid-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* 기술 스택 배지 */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background: #1E293B;
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+        }
     </style>
 </head>
 <body>
 
-    <!-- 🗺️ 이원화 탐색 링크 시스템 상단 배치 -->
-    <nav class="gnb">
-        <div class="container gnb-wrapper">
-            <div style="font-weight: 900; font-size: 1.4rem; letter-spacing: -0.05em;">NEXUS <span style="color:#00FF87;">PROTOCOL</span></div>
-            <div class="nav-btn-group">
-                <a href="#architect-bio" class="btn-nav-bio">👤 01. Builder Bio</a>
-                <a href="#product-spec" class="btn-nav-product">🎨 02. Product Specs</a>
+    <div class="container">
+        <!-- 상단 네비게이션: 정돈된 학생 인상 기여 -->
+        <nav>
+            <div class="nav-logo">HONG GD</div>
+            <div class="nav-links">
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#framework">Analysis</a>
+                <a href="#skills">Skills</a>
             </div>
-        </div>
-    </nav>
+        </nav>
 
-    <!-- 👤 SECTION 1: ARCHITECT PHILOSOPHY & ABOUT (전반 내용) -->
-    <section id="architect-bio" style="padding-top: 15rem;">
-        <div class="container grid-2">
-            <div>
-                <span class="tag">Service Architecture Philosophy</span>
-                <h1 class="hero-title">데이터는 거짓말을 하지 않으며,<br><span>코드는 신뢰의 주권</span>이 됩니다.</h1>
-                <p style="font-size: 1.25rem; color: #A0AEC0; margin-bottom: 2rem; font-weight: 400; max-width: 600px;">
-                    마케팅 공학(Marketing Engineering) 전공을 통해 획득한 <span class="accent-text">데이터 리터러시</span>를 기반으로, 비즈니스의 페인 포인트를 기술적 프로토콜로 치환하는 서비스 아키텍트 [이름]입니다.
-                </p>
-                <p style="color: #718096; line-height: 1.8;">
-                    단순히 아름다운 화면을 만드는 디자인을 넘어, 서비스의 지속 가능성과 유저의 데이터 주권을 확보하는 구조 설계에 집중합니다. 
-                    AI 도구(Claude, Cursor)와 소통하며 로직을 직조하고, 분산 저장소와 블록체인 프로토콜을 통해 중앙 관리자의 횡포가 불가능한 '신뢰 시스템'을 구축하는 것이 저의 설계 철학입니다.
-                </p>
-            </div>
-
-            <div class="bio-card">
-                <div style="margin-bottom: 2.5rem;">
-                    <h4 style="color: #FFF; font-size: 1.1rem; margin-bottom: 1rem;">Core Discipline</h4>
-                    <p style="font-size: 0.9rem; color: #718096; font-family: monospace;">- Marketing Engineering Major</p>
-                    <p style="font-size: 0.9rem; color: #718096; font-family: monospace;">- Technical Product Management</p>
-                    <p style="font-size: 0.9rem; color: #718096; font-family: monospace;">- Tokenomics & Protocol Design</p>
-                </div>
-                <div>
-                    <h4 style="color: #FFF; font-size: 1rem; margin-bottom: 1.2rem;">Tool-chain Mastery</h4>
-                    <!-- 🎨 각 서비스 고유의 무드를 살린 컬러 배치 구조 -->
-                    <div class="tool-matrix">
-                        <span class="tool-badge tool-figma">Figma</span>
-                        <span class="tool-badge tool-claude">Claude 3.5</span>
-                        <span class="tool-badge tool-cursor">Cursor AI</span>
-                        <span class="tool-badge tool-github">GitHub</span>
-                        <span class="tool-badge tool-midjourney">Midjourney</span>
-                        <span class="tool-badge tool-replit">Replit</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 🎨 SECTION 2: PRODUCT INTERFACE SPEC (후반 내용) -->
-    <section id="product-spec" style="background: #090B13;">
-        <div class="container">
-            <div style="text-align: center; margin-bottom: 8rem;">
-                <span class="tag">The Implementation</span>
-                <h2 style="font-size: 2.5rem; font-weight: 800; color: #FFF;">Nexus Protocol Interface Spec</h2>
-                <p style="color: #718096; margin-top: 1rem;">Figma로 설계하고 AI 빌더 협업으로 구체화한 Nexus의 3대 핵심 UI 엔진입니다.</p>
-            </div>
-
-            <!-- 📸 IMAGE SLOT 1 -->
-            <div class="mockup-window">
-                <div class="mockup-header">
-                    <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
-                    <code style="margin-left: 1.5rem; font-size: 0.8rem; color: #718096;">view: dashboard_main.png</code>
-                </div>
-                <div class="mockup-image-container">
-                    <img src="images/nexus_dashboard_v1.png" alt="Nexus Protocol Main Dashboard" class="mockup-image" onerror="this.src='https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=1200';">
-                </div>
-                <div class="mockup-caption">
-                    <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 0.5rem;">01. On-Chain Multi-Quest Board</h3>
-                    <p style="color: #718096; font-size: 0.95rem;">스마트 계약 기반 보상금 에스크로 검증이 완료된 과제들만 노출되는 대시보드. <span class="accent-text">Marketing Engineering</span> 관점의 데이터 시각화를 통해 퀘스트의 난이도와 보상 가치를 직관적으로 노출합니다.</p>
-                </div>
-            </div>
-
-            <!-- 📸 IMAGE SLOT 2 -->
-            <div class="mockup-window">
-                <div class="mockup-header">
-                    <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
-                    <code style="margin-left: 1.5rem; font-size: 0.8rem; color: #718096;">view: quest_contract_matrix.png</code>
-                </div>
-                <div class="mockup-image-container">
-                    <img src="images/nexus_quest_detail_v1.png" alt="Quest Detail & Smart Contract Info" class="mockup-image" onerror="this.src='https://images.unsplash.com/photo-1642104704074-907c0698cbd9?auto=format&fit=crop&q=80&w=1200';">
-                </div>
-                <div class="mockup-caption">
-                    <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 0.5rem;">02. Hybrid Proof-of-Work Matrix</h3>
-                    <p style="color: #718096; font-size: 0.95rem;">좌측의 Web2형 과제 요구사항과 우측의 Web3형 스마트 계약 정보(가스비, 예치 자산)를 이원화 배치. 유저가 지갑으로 서명하는 순간 <span class="accent-text">에스크로 로직</span>이 즉시 가동되는 인터페이스를 설계했습니다.</p>
-                </div>
-            </div>
-
-            <!-- 📸 IMAGE SLOT 3 -->
-            <div class="mockup-window">
-                <div class="mockup-header">
-                    <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
-                    <code style="margin-left: 1.5rem; font-size: 0.8rem; color: #718096;">view: identity_sbt_inventory.png</code>
-                </div>
-                <div class="mockup-image-container">
-                    <img src="images/nexus_identity_sbt_v1.png" alt="Web3 Identity and SBT Inventory" class="mockup-image" onerror="this.src='https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?auto=format&fit=crop&q=80&w=1200';">
-                </div>
-                <div class="mockup-caption">
-                    <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 0.5rem;">03. Soulbound Profile (SBT Inventory)</h3>
-                    <p style="color: #718096; font-size: 0.95rem;">스타트업과의 협업 결과로 발행된 평판(SBT)들이 레고 블록 형태로 쌓이는 인벤토리. 중앙 서버 삭제가 불가능한 <span class="accent-text">분산 가용성(Data Availability)</span>을 시각화하여 유저의 커리어 자산에 대한 완전 소유권을 실현했습니다.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 🏛️ CLOSING SECTION -->
-    <section>
-        <div class="container" style="max-width: 800px; text-align: center;">
-            <span class="tag">The Architect's Protocol</span>
-            <h2 style="font-size: 2.2rem; font-weight: 800; color: #FFF; margin-bottom: 2rem;">"The Code is the Law, but the UX is the Life."</h2>
-            <p style="color: #A0AEC0; font-size: 1.1rem; line-height: 1.8;">
-                저는 기획의 화려함에 매몰되지 않습니다. <span class="accent-text">Cursor AI</span>와 <span class="accent-text">Claude Code</span>를 활용해 실제 구동 가능한 로직을 검증하고, <span class="accent-text">GitHub</span>를 통해 버전화된 협업의 가치를 이해합니다. 
-                중앙 관리자가 시스템에서 나를 삭제할 수는 있어도, 이더리움 표준 프로토콜로 각인된 평판 원장은 단 1바이트도 훼손할 수 없는 **'무너질 수 없는 커리어 생태계'**를 구축합니다.
+        <!-- 인트로: 정체성 고백 및 학생다운 포부 -->
+        <header>
+            <span class="badge">Inha Tech | Digital Marketing Engineering</span>
+            <h1>안녕하세요, 마케팅 공학 학부생 <span>학생</span>입니다.</h1>
+            <p class="intro-text">
+                마케팅 이론에만 머무르지 않고, 데이터로 현상을 분석하고 AI 기술을 녹여내 직접 화면(UI/UX)으로 프로토타입을 빌딩하는 능력을 길러왔습니다. '스펙'을 채우는 대학생활보다 비즈니스 문제를 해결하는 '스토리'를 만드는 것을 지향합니다.
             </p>
-        </div>
-    </section>
+        </header>
 
-    <footer style="padding: 4rem 0; text-align: center; border-top: 1px solid #161B26;">
-        <p style="color: #4A5568; font-size: 0.8rem; letter-spacing: 0.1em;">© 2026 NEXUS PROTOCOL ARCHITECT PORTFOLIO. ALL RIGHTS RESERVED.</p>
-    </footer>
+        <!-- 교육 사항: 학교가 좋아하는 기본 증명 영역 -->
+        <section id="education">
+            <h2>Education</h2>
+            <div class="edu-item">
+                <div class="edu-meta">
+                    <strong>인하공업전문대학 디지털마케팅공학과</strong>
+                    <span>2024.03 ~ 재학 중</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">
+                    마케팅 원론, UI/UX 디자인 에센셜, 소셜 미디어 데이터 분석, 데이터 시각화 교과 이수
+                </p>
+            </div>
+        </section>
+
+        <!-- 핵심 과제 프로젝트 성과 -->
+        <section id="projects">
+            <h2>Featured Projects</h2>
+
+            <!-- 프로젝트 1: Nexus -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">🎯 커리어 네트워킹 서비스 'NEXUS' 기획 및 설계</span>
+                    <span class="project-period">학과 융합 텀프로젝트 (2026)</span>
+                </div>
+                <p class="project-desc">
+                    초기 스타트업의 인력 부족 문제와 대학생들의 실무 참여 갈증을 해결하는 매칭 서비스 모델을 기획했습니다. 단순 기획에 그치지 않고 AI 툴과 노코드를 활용해 실제 작동 가능한 수준까지 구현해 보았습니다.
+                </p>
+                <ul class="project-details">
+                    <li><strong>UI/UX 리서치 & 브랜딩:</strong> Figma를 활용해 Deep Navy & Neon Green의 하이테크 스타일 톤앤매너 시스템 정립.</li>
+                    <li><strong>AI 기반 래피드 프로토타이핑:</strong> Cursor AI 및 Replit 환경을 경험하며 프론트엔드 작동 방식 이해.</li>
+                    <li><strong>비즈니스 모델 수립:</strong> 기업의 태스크 참여도와 학생 피드백 구조를 연계한 양면 시장 인터랙션 설계.</li>
+                </ul>
+                <div class="tech-tags" style="margin-top: 15px;">
+                    <span class="tech-tag" style="color:var(--neon-green);">Figma</span>
+                    <span class="tech-tag">Cursor AI</span>
+                    <span class="tech-tag">Replit</span>
+                    <span class="tech-tag">FlutterFlow</span>
+                </div>
+            </div>
+
+            <!-- 프로젝트 2: FlutterFlow 기능 고도화 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">💻 인증 및 이미지 업로드 데이터 시뮬레이션</span>
+                    <span class="project-period">전공 실무 프로젝트 (2025)</span>
+                </div>
+                <p class="project-desc">
+                    FlutterFlow를 활용한 모바일 앱 UI 구현 과제에서, 클라우드 서버 쿼터 제한 환경을 마주했으나 이를 극복하기 위해 로컬 단에서 사용자 회원가입/로그인 흐름 및 가상 데이터 스트림을 시뮬레이션하여 과제의 완성도를 높였습니다.
+                </p>
+                <ul class="project-details">
+                    <li>회원가입 절차에서의 예외 처리 및 UX 플로우 최적화.</li>
+                    <li>로컬 파일 이미지 업로드 시뮬레이션 및 프론트 상태 관리 데이터 매핑 구현.</li>
+                </ul>
+                <div class="tech-tags" style="margin-top: 15px;">
+                    <span class="tech-tag" style="color:var(--neon-green);">FlutterFlow</span>
+                    <span class="tech-tag">UX Flow Design</span>
+                    <span class="tech-tag">Data Simulation</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 비즈니스 분석 및 전공 역량 () -->
+        <section id="framework">
+            <h2>Marketing Engineering Approach</h2>
+            <div class="grid-box">
+                <div class="grid-card">
+                    <h3>CVC & 디커플링 분석</h3>
+                    <p>고객의 가치 사슬(Customer Value Chain)을 분석하여 불필요한 단계를 제거(Decoupling)하고, 기업이 집집해야 할 핵심 킬러 커스터머 접점을 발굴하는 전략 프로세스를 수립할 수 있습니다.</p>
+                </div>
+                <div class="grid-card">
+                    <h3>RFM 데이터 세그먼트</h3>
+                    <p>구매 최근성(Recency), 빈도(Frequency), 매출액(Monetary) 지표를 바탕으로 고객 데이터를 분할하여, 타겟 코호트별 맞춤형 이탈 방지 메시지와 프로모션 효율을 제안합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 사용 가능 기술 스택 -->
+        <section id="skills">
+            <h2>Skills & Tools</h2>
+            <div class="tech-tags" style="gap: 12px;">
+                <span class="tech-tag">Figma (컴포넌트 및 베리언트 제어 가능)</span>
+                <span class="tech-tag">FlutterFlow (로코드 앱 아키텍처 이해)</span>
+                <span class="tech-tag">Canva (콘텐츠 제작 마케팅 자산 생성)</span>
+                <span class="tech-tag">Technical SEO (스키마 마크업, 검색봇 제어)</span>
+                <span class="tech-tag">AI Tools (Cursor, Replit, Claude 활용)</span>
+            </div>
+        </section>
+
+        <!-- 푸터 -->
+        <footer>
+            <p>© 2026. All Rights Reserved.</p>
+            <p style="font-size: 0.7rem; margin-top: 5px; color: var(--neon-green);">
+                SEARCH ENGINE OPTIMIZATION.
+            </p>
+        </footer>
+    </div>
 
 </body>
 </html>
